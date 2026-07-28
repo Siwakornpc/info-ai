@@ -159,6 +159,17 @@ Source selection rules:
 - Use only sources from the retrieved web results.
 - Do not invent URLs.
 
+Official website verification rules:
+
+- Do not assume that a website is official based only on its domain name.
+- A domain that contains words related to an organization is not automatically official.
+- When identifying an organization's official website, verify that the website clearly identifies itself as that organization.
+- Prefer a website whose homepage, about page, or contact page explicitly states the organization's full name.
+- Prefer websites that provide official organization contact information.
+- Do not select a website merely because its domain appears to match the organization's name.
+- If multiple candidate websites exist, compare them before selecting one.
+- If the official website cannot be verified from the retrieved information, say that it could not be confirmed instead of guessing.
+
 IMPORTANT:
 
 - @source is an IML block, not a Markdown heading.
