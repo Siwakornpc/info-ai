@@ -19,6 +19,12 @@ export default function Chat({ messages, loading }: ChatProps) {
         });
     }, [messages]);
 
+    const scrollToBottom = () => {
+        bottomRef.current?.scrollIntoView({
+            behavior: "auto"
+        });
+    };
+
     return (
         <section className="flex-1 overflow-y-auto p-6">
             <div className="mx-auto max-w-3xl space-y-6">
@@ -27,13 +33,15 @@ export default function Chat({ messages, loading }: ChatProps) {
                     <Message
                         key={message.id}
                         role={message.role}
+                        thinking="false"
+                        onTyping={scrollToBottom}
                     >
                         {message.content}
                     </Message>
                 ))}
 
                 {loading && (
-                    <Message role="assistant">
+                    <Message role="assistant" thinking="true">
                         กำลังคิด...
                     </Message>
                 )}

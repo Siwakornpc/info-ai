@@ -1,3 +1,5 @@
+import { InlineNode } from "./inline";
+
 export const CALLOUT_VARIANTS = [
     "notice",
     "warning",
@@ -7,27 +9,44 @@ export const CALLOUT_VARIANTS = [
 export type CalloutVariant =
     typeof CALLOUT_VARIANTS[number];
 
+export type SourceItem = {
+    title: InlineNode[];
+    url: string;
+    description: InlineNode[];
+};
+
 export type MessageNode =
     | {
         type: "paragraph";
-        text: string;
+        children: InlineNode[];
     }
     | {
         type: "header";
         level: number;
-        text: string;
+        children: InlineNode[];
     }
     | {
         type: "list";
         ordered: boolean;
-        items: string[];
+        items: InlineNode[][];
     }
     | {
         type: "block-quote";
-        text: string;
+        children: InlineNode[];
     }
     | {
-        type: "callout",
-        variant: CalloutVariant,
-        text: string
+        type: "callout";
+        variant: CalloutVariant;
+        children: MessageNode[];
+    }
+    | {
+        type: "source";
+        items: SourceItem[];
+    }
+    | {
+        type: "code-block";
+        language: string;
+        code: string;
+    }| {
+        type: "horizontal-rule";
     };
